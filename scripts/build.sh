@@ -26,13 +26,25 @@ sed -i 's/^# CONFIG_TARGET_ROOTFS_TARGZ is not set$/CONFIG_TARGET_ROOTFS_TARGZ=y
 grep -q '^CONFIG_TARGET_ROOTFS_TARGZ=y$' ib/.config
 mkdir -p ib/tmp
 
-# Official tarball has no 'repositories' file and no packages/packages.adb.
-# Prebuild package index so make package_reload skips package_index (which fails
-# on the missing ib/repositories). Online feeds still come from rootfs repositories.d/*.list.
+# Official tarball ships neither 'repositories' nor a signed packages.adb.
+# CONFIG_SIGNATURE_CHECK=y requires packages.adb to be signed with the local
+# build key, so let the official Makefile generate it (with empty repositories)
+# before switching repositories to the online feeds.
 touch ib/repositories
-(cd ib/packages && "$ROOT/ib/staging_dir/host/bin/apk" mkndx \
-  --allow-untrusted --output packages.adb *.apk)
-touch ib/packages/packages.adb
+(cd ib && make -s _check_keys && make -s package_index)
+grep -q '^CONFIG_SIGNATURE_CHECK=y$' ib/.config
+
+cat > ib/repositories <<'REPOS'
+https://istore.istoreos.com/repo-apk/all/compat/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/packages/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/base/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/kmods/6.12.122-1-a239bdf48854e0057928df5473b82f3c/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/luci/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/packages/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/routing/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/telephony/packages.adb
+https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/video/packages.adb
+REPOS
 
 # 4. Assemble packages list
 PKGS="$(tr '\n' ' ' < packages.txt)"
