@@ -21,6 +21,11 @@ rm -rf ib
 mkdir -p ib
 tar --zstd -xf "$IB_NAME" -C ib --strip-components=1
 
+# Official ImageBuilder ships with squashfs only; enable targz rootfs output
+sed -i 's/^# CONFIG_TARGET_ROOTFS_TARGZ is not set$/CONFIG_TARGET_ROOTFS_TARGZ=y/' ib/.config
+grep -q '^CONFIG_TARGET_ROOTFS_TARGZ=y$' ib/.config
+mkdir -p ib/tmp
+
 # 4. Assemble packages list
 PKGS="$(tr '\n' ' ' < packages.txt)"
 
