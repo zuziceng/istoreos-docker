@@ -26,6 +26,14 @@ sed -i 's/^# CONFIG_TARGET_ROOTFS_TARGZ is not set$/CONFIG_TARGET_ROOTFS_TARGZ=y
 grep -q '^CONFIG_TARGET_ROOTFS_TARGZ=y$' ib/.config
 mkdir -p ib/tmp
 
+# Official tarball has no 'repositories' file and no packages/packages.adb.
+# Prebuild package index so make package_reload skips package_index (which fails
+# on the missing ib/repositories). Online feeds still come from rootfs repositories.d/*.list.
+touch ib/repositories
+(cd ib/packages && "$ROOT/ib/staging_dir/host/bin/apk" mkndx \
+  --allow-untrusted --output packages.adb *.apk)
+touch ib/packages/packages.adb
+
 # 4. Assemble packages list
 PKGS="$(tr '\n' ' ' < packages.txt)"
 
