@@ -1,0 +1,31 @@
+services:
+  istoreos:
+    image: ghcr.io/zuziceng/istoreos:clean
+    container_name: istoreos
+    privileged: true
+    restart: unless-stopped
+    command: ["/sbin/init"]
+    ports:
+      - "18080:80"
+      - "2222:22"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.conf.all.forwarding: "1"
+    volumes:
+      - ./data:/mnt/data
+      - ./data/etc/config:/etc/config
+      - ./data/shadow:/etc/shadow
+      - /run/docker.sock:/opt/docker/docker.sock
+    networks:
+      istoreos_net:
+        ipv4_address: 172.21.0.10
+
+networks:
+  istoreos_net:
+    name: istoreos_net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

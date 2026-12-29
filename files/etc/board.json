@@ -1,0 +1,22 @@
+{
+	"model": {
+		"id": "rockchip,rk3588-orangepi-5-plus",
+		"name": "Orange Pi 5 Plus"
+	},
+	"system": {
+		"hostname": "iStoreOS",
+		"timezone": "CST-8",
+		"ntpserver": [
+			"0.cn.pool.ntp.org",
+			"1.cn.pool.ntp.org",
+			"2.cn.pool.ntp.org",
+			"3.cn.pool.ntp.org"
+		]
+	},
+	"network": {
+		"lan": {
+			"device": "eth0",
+			"protocol": "static"
+		}
+	}
+}

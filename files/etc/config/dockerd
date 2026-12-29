@@ -1,0 +1,3 @@
+
+config globals "globals"
+	list hosts "unix:///opt/docker/docker.sock"

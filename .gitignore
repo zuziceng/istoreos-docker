@@ -1,0 +1,29 @@
+# persistent runtime data / credentials
+data/
+backup*/
+shadow
+*.db
+
+# build outputs and downloads
+rootfs.tar.gz
+*.tar.gz
+*.tar.zst
+*.tar.xz
+*.deb
+ib/
+bin/
+dl/
+build_dir/
+staging_dir/
+
+# keys and secrets
+.ssh/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+.env.*
+
+# logs
+*.log
