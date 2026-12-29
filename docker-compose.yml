@@ -1,6 +1,6 @@
 services:
   istoreos:
-    image: ghcr.nju.edu.cn/zuziceng/istoreos-docker:clean
+    image: ghcr.nju.edu.cn/zuziceng/istoreos-docker:latest
     container_name: istoreos
     privileged: true
     restart: unless-stopped

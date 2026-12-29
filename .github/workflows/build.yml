@@ -35,7 +35,7 @@ jobs:
           docker buildx build \
             --platform linux/arm64 \
             --build-arg VERSION="$TAG_VER" \
-            -t "${IMAGE}:clean" \
+            -t "${IMAGE}:latest" \
             -t "${IMAGE}:${TAG_VER}" \
             -t "${IMAGE}:clean-${GITHUB_RUN_NUMBER}" \
             --push .
