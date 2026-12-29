@@ -34,6 +34,10 @@ touch ib/repositories
 (cd ib && make -s _check_keys && make -s package_index)
 grep -q '^CONFIG_SIGNATURE_CHECK=y$' ib/.config
 
+# Build-side feeds: OpenWrt upstream + iStoreOS store feeds.
+# Use downloads.openwrt.org on GitHub runners (cernet education mirror drops
+# connections from US runners: wget error 4 / unexpected EOF). The running
+# container keeps mirrors.cernet.edu.cn in /etc/apk/repositories.d/distfeeds.list.
 cat > ib/repositories <<'REPOS'
 https://istore.istoreos.com/repo-apk/all/nas_luci/packages.adb
 https://istore.istoreos.com/repo-apk/all/store/packages.adb
@@ -42,14 +46,14 @@ https://istore.istoreos.com/repo-apk/all/meta/packages.adb
 https://istore.istoreos.com/repo-apk/all/compat/packages.adb
 https://istore.istoreos.com/repo-apk/aarch64_generic/nas/packages.adb
 https://istore.istoreos.com/repo-apk/aarch64_generic/linkease-bin/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/packages/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/base/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/kmods/6.12.122-1-a239bdf48854e0057928df5473b82f3c/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/luci/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/packages/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/routing/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/telephony/packages.adb
-https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/video/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/targets/armsr/armv8/packages/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/base/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/targets/armsr/armv8/kmods/6.12.122-1-a239bdf48854e0057928df5473b82f3c/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/luci/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/packages/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/routing/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/telephony/packages.adb
+https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_generic/video/packages.adb
 REPOS
 
 # 4. Assemble packages list
