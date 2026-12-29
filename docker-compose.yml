@@ -1,6 +1,6 @@
 services:
   istoreos:
-    image: ghcr.io/zuziceng/istoreos:clean
+    image: ghcr.io/zuziceng/istoreos-docker:clean
     container_name: istoreos
     privileged: true
     restart: unless-stopped
