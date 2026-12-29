@@ -30,12 +30,11 @@ jobs:
       - name: Build and push arm64 image to GHCR
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
-          TAG_VER="25.12.7-2026122401-clean"
+          TAG_VER="25.12.7-2026122401"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker buildx build \
             --platform linux/arm64 \
             --build-arg VERSION="$TAG_VER" \
             -t "${IMAGE}:latest" \
             -t "${IMAGE}:${TAG_VER}" \
-            -t "${IMAGE}:clean-${GITHUB_RUN_NUMBER}" \
             --push .

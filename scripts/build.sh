@@ -35,7 +35,13 @@ touch ib/repositories
 grep -q '^CONFIG_SIGNATURE_CHECK=y$' ib/.config
 
 cat > ib/repositories <<'REPOS'
+https://istore.istoreos.com/repo-apk/all/nas_luci/packages.adb
+https://istore.istoreos.com/repo-apk/all/store/packages.adb
+https://istore.istoreos.com/repo-apk/all/linkease-noarch/packages.adb
+https://istore.istoreos.com/repo-apk/all/meta/packages.adb
 https://istore.istoreos.com/repo-apk/all/compat/packages.adb
+https://istore.istoreos.com/repo-apk/aarch64_generic/nas/packages.adb
+https://istore.istoreos.com/repo-apk/aarch64_generic/linkease-bin/packages.adb
 https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/packages/packages.adb
 https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/packages/aarch64_generic/base/packages.adb
 https://mirrors.cernet.edu.cn/openwrt/releases/25.12.7/targets/armsr/armv8/kmods/6.12.122-1-a239bdf48854e0057928df5473b82f3c/packages.adb

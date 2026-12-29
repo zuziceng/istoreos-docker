@@ -1,6 +1,10 @@
 adb
 adb-enablemodem
 apk-mbedtls
+app-meta-aria2
+app-meta-fastnet
+app-meta-qbittorrent
+app-meta-transmission
 appfilter
 aria2
 ariang
@@ -49,6 +53,7 @@ edgeport-firmware
 etherwake
 ethtool
 external-protocol
+fastnet
 fdisk
 firewall4
 fstools
@@ -735,6 +740,7 @@ libxml2-16
 libxtables12
 libzstd
 linkease
+linkease-app-entry
 linkease-common-bin
 lm-sensors
 lm-sensors-detect
@@ -753,6 +759,7 @@ luci-app-ddns
 luci-app-ddnsto
 luci-app-diskman
 luci-app-fan
+luci-app-fastnet
 luci-app-filetransfer
 luci-app-firewall
 luci-app-hd-idle
@@ -762,6 +769,7 @@ luci-app-nfs
 luci-app-oaf
 luci-app-ota
 luci-app-package-manager
+luci-app-qbittorrent
 luci-app-quickstart
 luci-app-samba4
 luci-app-store
@@ -782,6 +790,7 @@ luci-i18n-ddns-zh-cn
 luci-i18n-ddnsto-zh-cn
 luci-i18n-diskman-zh-cn
 luci-i18n-fan-zh-cn
+luci-i18n-fastnet-zh-cn
 luci-i18n-filetransfer-zh-cn
 luci-i18n-firewall-zh-cn
 luci-i18n-hd-idle-zh-cn
@@ -791,6 +800,7 @@ luci-i18n-nfs-zh-cn
 luci-i18n-oaf-zh-cn
 luci-i18n-ota-zh-cn
 luci-i18n-package-manager-zh-cn
+luci-i18n-qbittorrent-zh-cn
 luci-i18n-quickstart-zh-cn
 luci-i18n-samba4-zh-cn
 luci-i18n-transmission-zh-cn
@@ -803,6 +813,7 @@ luci-lib-fs
 luci-lib-ip
 luci-lib-ipkg
 luci-lib-jsonc
+luci-lib-linkeaseauth
 luci-lib-linkeasefile
 luci-lib-mac-vendor
 luci-lib-nixio
@@ -894,6 +905,7 @@ procps-ng
 procps-ng-vmstat
 proto-bonding
 px5g-mbedtls
+qBittorrent-static
 qed-firmware
 qmi-utils
 quickstart
@@ -975,6 +987,7 @@ tcpdump
 terminfo
 tini
 transmission-daemon
+transmission-web-control
 ttyd
 tune2fs
 ubox
